@@ -1,0 +1,1 @@
+export default function Loading(){return <main aria-busy="true" className="mx-auto max-w-7xl p-5"><p className="text-forest mb-5">Loading furniture collection…</p><div className="grid grid-cols-2 md:grid-cols-4 gap-4">{Array.from({length:8},(_,i)=><div key={i} className="aspect-square rounded-xl bg-gray-100 animate-pulse"/>)}</div></main>}

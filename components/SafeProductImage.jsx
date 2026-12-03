@@ -6,7 +6,7 @@ function imageCandidates(src){
  const u=String(src||'').trim();
  const id=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/i)?.[1]
    ||(u.includes('drive.google.com')?u.match(/[?&]id=([\w-]+)/i)?.[1]:null);
- if(!id)return u?[u]:[];
+ if(!id){if(u.startsWith("https://cdn.sanity.io/images/")){const a=new URL(u);a.searchParams.set("w","800");a.searchParams.set("auto","format");a.searchParams.set("q","82");return [a.toString(),u]}return u?[u]:[];}
  const key=encodeURIComponent(id);
  // Try different Google Drive endpoints/sizes before reporting a failed photo.
  return [...new Set([

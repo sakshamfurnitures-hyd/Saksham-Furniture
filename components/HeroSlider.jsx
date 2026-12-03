@@ -12,7 +12,7 @@ const defaults=[
   {image:'banner-5.webp',mobile:'banner-5-mobile.webp',slug:'dressing-table',title:'Dressing Tables'}
 ];
 export default function HeroSlider({customSlides,duration}){
- const slides=customSlides??defaults; const src=v=>v?.startsWith("https://")?v:"/assets/"+v;
+ const slides=customSlides?.length?customSlides:defaults; const src=v=>v?.startsWith("https://")?v:"/assets/"+v;
   const [current,setCurrent]=useState(0);
   const touchStartX=useRef(null);
   const onTouchStart=e=>{touchStartX.current=e.touches[0]?.clientX ?? null};
@@ -20,7 +20,7 @@ export default function HeroSlider({customSlides,duration}){
   useEffect(()=>{const t=setInterval(()=>setCurrent(v=>slides.length?(v+1)%slides.length:0),Math.max(3,Number(duration)||5)*1000);return ()=>clearInterval(t)},[slides.length,duration]);
  if(!slides.length)return null;
   return <section className="premium-hero full-image-hero" aria-label="Furniture collections">
-    <div className="premium-hero-frame" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+    <div className={"premium-hero-frame "+(!slides[current]?.mobile?"sf-mobile-native":"")} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       {slides.map((s,i)=><Link key={s.image} href={'/category?category='+s.slug} data-banner={s.title} className={'premium-hero-slide '+(current===i?'is-active':'')}  aria-hidden={current!==i} tabIndex={current===i?0:-1} aria-label={'Explore '+s.title}>
         <picture>{s.mobile&&<source media="(max-width: 767px)" srcSet={src(s.mobile)}/>}<img src={src(s.image)} alt={s.title+' at Saksham Furniture'} fetchPriority={i===0?'high':'auto'} loading={i===0?'eager':'lazy'}/></picture>
       </Link>)}

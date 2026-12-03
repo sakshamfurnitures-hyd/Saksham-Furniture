@@ -16,7 +16,7 @@ export default function VariantSelector({variants,productName}){
   }
   return <div className="mt-5">
     {(showSize||showStorage)&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {showSize&&<label className="block text-forest font-semibold">Size<select aria-label="Bed size" value={String(p.size||'').trim()} onChange={e=>choose('size',e.target.value)} className="mt-2 w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-forest">{sizes.map(v=><option key={v} value={v}>{v}</option>)}</select></label>}
+      {showSize&&<label className="block text-forest font-semibold">{p.category==='dining'?'Seating':'Size'}<select aria-label="Product size or seating" value={String(p.size||'').trim()} onChange={e=>choose('size',e.target.value)} className="mt-2 w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-forest">{sizes.map(v=><option key={v} value={v}>{v}</option>)}</select></label>}
       {showStorage&&<label className="block text-forest font-semibold">Storage<select aria-label="Storage option" value={String(p.storage||'').trim()} onChange={e=>choose('storage',e.target.value)} className="mt-2 w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-forest">{storages.map(v=><option key={v} value={v}>{v}</option>)}</select></label>}
     </div>}
     {variants.length>1&&!showSize&&!showStorage&&<label className="block text-forest font-semibold">Available options<select aria-label="Product variant" value={chosen} onChange={e=>setChosen(Number(e.target.value))} className="mt-2 w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-forest">{variants.map((v,i)=><option key={i} value={i}>{[v.size,v.storage,v.material].filter(Boolean).join(' • ')||'Standard'} — {money(v.price)}</option>)}</select></label>}
