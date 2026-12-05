@@ -1,0 +1,3 @@
+import {getCatalogueState,groupProducts,clean} from '../../../lib/catalogue';
+export const dynamic='force-dynamic';
+export async function GET(request){const p=new URL(request.url).searchParams;const cat=p.get('category')?clean(p.get('category')):'';const q=(p.get('q')||'').toLowerCase().trim();const offset=Math.max(0,parseInt(p.get('offset'))||0);const state=await getCatalogueState();if(state.unavailable)return Response.json({error:'Catalogue unavailable'},{status:503});const all=groupProducts(state.products).filter(p=>(!cat||p.category===cat)&&(!q||[p.name,p.category,p.description,p.material].join(' ').toLowerCase().includes(q)));return Response.json({items:all.slice(offset,offset+12),total:all.length});}

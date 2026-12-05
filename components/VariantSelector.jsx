@@ -8,6 +8,7 @@ export default function VariantSelector({variants,productName}){
   const p=variants[chosen]||variants[0];
   const sizes=useMemo(()=>[...new Set(variants.map(v=>String(v.size||'').trim()).filter(Boolean))],[variants]);
   const storages=useMemo(()=>[...new Set(variants.map(v=>String(v.storage||'').trim()).filter(Boolean))],[variants]);
+  const isBed=['bed','sagwan-bed','upholstery-bed'].includes(p.category);
   const showSize=sizes.length>1,showStorage=storages.length>1;
   function choose(field,value){
     let match=variants.findIndex(v=>String(v[field]||'').trim()===value && (!((field==='size'&&showStorage)||(field==='storage'&&showSize)) || String(v[field==='size'?'storage':'size']||'').trim()===String(p[field==='size'?'storage':'size']||'').trim()));
@@ -15,8 +16,8 @@ export default function VariantSelector({variants,productName}){
     if(match>=0)setChosen(match);
   }
   return <div className="mt-5">
-    {(showSize||showStorage)&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {showSize&&<label className="block text-forest font-semibold">{p.category==='dining'?'Seating':'Size'}<select aria-label="Product size or seating" value={String(p.size||'').trim()} onChange={e=>choose('size',e.target.value)} className="mt-2 w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-forest">{sizes.map(v=><option key={v} value={v}>{v}</option>)}</select></label>}
+    {(showSize||showStorage)&&<div className={isBed?"grid grid-cols-1 gap-4":"grid grid-cols-1 sm:grid-cols-2 gap-4"}>
+      {showSize&&isBed&&<div className="text-forest font-semibold" role="group" aria-label="Bed size"><div className="grid grid-cols-2 gap-2">{sizes.map(v=><button type="button" key={v} aria-pressed={String(p.size||'').trim()===v} onClick={()=>choose('size',v)} className={"rounded-xl border px-3 py-3 "+(String(p.size||'').trim()===v?"bg-forest text-white border-gold":"bg-white border-forest/20 text-forest")}>{v}</button>)}</div></div>}{showSize&&!isBed&&<label className="block text-forest font-semibold">{p.category==='dining'?'Seating':'Size'}<select aria-label="Product size or seating" value={String(p.size||'').trim()} onChange={e=>choose('size',e.target.value)} className="mt-2 w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-forest">{sizes.map(v=><option key={v} value={v}>{v}</option>)}</select></label>}
       {showStorage&&<label className="block text-forest font-semibold">Storage<select aria-label="Storage option" value={String(p.storage||'').trim()} onChange={e=>choose('storage',e.target.value)} className="mt-2 w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-forest">{storages.map(v=><option key={v} value={v}>{v}</option>)}</select></label>}
     </div>}
     {variants.length>1&&!showSize&&!showStorage&&<label className="block text-forest font-semibold">Available options<select aria-label="Product variant" value={chosen} onChange={e=>setChosen(Number(e.target.value))} className="mt-2 w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-forest">{variants.map((v,i)=><option key={i} value={i}>{[v.size,v.storage,v.material].filter(Boolean).join(' • ')||'Standard'} — {money(v.price)}</option>)}</select></label>}

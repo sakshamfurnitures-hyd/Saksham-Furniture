@@ -4,22 +4,8 @@ import {getCatalogueState,groupProducts,clean,photo} from '../../../lib/catalogu
 export const dynamic='force-dynamic';
 const MAX_IMAGE_BYTES=8_000_000;
 
-function driveId(url){
- const s=String(url||'');
- return s.match(/drive\.google\.com\/file\/d\/([\w-]+)/i)?.[1]
-   ||s.match(/[?&]id=([\w-]+)/i)?.[1]
-   ||s.match(/\/d\/([\w-]+)/i)?.[1];
-}
-function candidates(url){
- const id=driveId(url);
- if(!id)return [url];
- // Google Drive image links are not always directly downloadable by crawlers.
- return [
-  `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1200`,
-  `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w1200`,
-  `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`,
- ];
-}
+import {driveCandidates} from '../../../lib/image-sources';
+function candidates(url){const urls=driveCandidates(url,1200);return urls.length?urls:[url];}
 async function retrieve(url){
  const target=new URL(url);
  if(!['https:','http:'].includes(target.protocol))throw new Error('Invalid image protocol');

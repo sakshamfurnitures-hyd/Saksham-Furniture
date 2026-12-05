@@ -12,17 +12,17 @@ const defaults=[
   {image:'banner-5.webp',mobile:'banner-5-mobile.webp',slug:'dressing-table',title:'Dressing Tables'}
 ];
 export default function HeroSlider({customSlides,duration}){
- const slides=customSlides?.length?customSlides:defaults; const src=v=>v?.startsWith("https://")?v:"/assets/"+v;
-  const [current,setCurrent]=useState(0);
+ const slides=customSlides?.length?customSlides:defaults; const src=(v,mobile=false)=>{if(v?.startsWith("https://cdn.sanity.io/images/")){const u=new URL(v);u.searchParams.set('w',mobile?'800':'1920');u.searchParams.set('q','82');u.searchParams.set('auto','format');return u.toString()}return v?.startsWith("https://")?v:"/assets/"+v};
+  const [current,setCurrent]=useState(0); const [ready,setReady]=useState(false);
   const touchStartX=useRef(null);
   const onTouchStart=e=>{touchStartX.current=e.touches[0]?.clientX ?? null};
   const onTouchEnd=e=>{if(touchStartX.current===null)return;const delta=e.changedTouches[0].clientX-touchStartX.current;touchStartX.current=null;if(Math.abs(delta)>45)setCurrent(v=>(v+(delta<0?1:slides.length-1))%slides.length)};
-  useEffect(()=>{const t=setInterval(()=>setCurrent(v=>slides.length?(v+1)%slides.length:0),Math.max(3,Number(duration)||5)*1000);return ()=>clearInterval(t)},[slides.length,duration]);
+  useEffect(()=>{if(!ready)return;const t=setInterval(()=>setCurrent(v=>slides.length?(v+1)%slides.length:0),Math.max(3,Number(duration)||5)*1000);return ()=>clearInterval(t)},[slides.length,duration,ready]);
  if(!slides.length)return null;
   return <section className="premium-hero full-image-hero" aria-label="Furniture collections">
     <div className={"premium-hero-frame "+(!slides[current]?.mobile?"sf-mobile-native":"")} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      {slides.map((s,i)=><Link key={s.image} href={'/category?category='+s.slug} data-banner={s.title} className={'premium-hero-slide '+(current===i?'is-active':'')}  aria-hidden={current!==i} tabIndex={current===i?0:-1} aria-label={'Explore '+s.title}>
-        <picture>{s.mobile&&<source media="(max-width: 767px)" srcSet={src(s.mobile)}/>}<img src={src(s.image)} alt={s.title+' at Saksham Furniture'} fetchPriority={i===0?'high':'auto'} loading={i===0?'eager':'lazy'}/></picture>
+      {slides.map((s,i)=><Link key={s.image} href={'/category?category='+s.slug} prefetch={false} data-banner={s.title} className={'premium-hero-slide '+(current===i?'is-active':'')}  style={{transform:`translateX(${(i===current?0:i===(current-1+slides.length)%slides.length?-1:1)*100}%)`}} aria-hidden={current!==i} tabIndex={current===i?0:-1} aria-label={'Explore '+s.title}>
+        {(i===0||ready||i===current)&&<picture>{s.mobile&&<source media="(max-width: 767px)" srcSet={src(s.mobile,true)}/>}<img src={src(s.image)} alt={s.title+' at Saksham Furniture'} width={2172} height={724} onLoad={()=>{if(i===current)setReady(true)}} onError={()=>{if(i===current)setReady(true)}} fetchPriority={i===0?'high':'low'} loading={i===0||i===current||i===(current+1)%slides.length?'eager':'lazy'} decoding="async"/></picture>}
       </Link>)}
 
       <button type="button" className="sf-banner-prev" aria-label="Previous banner" onClick={()=>setCurrent(v=>(v+slides.length-1)%slides.length)}>‹</button>

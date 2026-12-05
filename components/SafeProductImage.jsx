@@ -2,23 +2,10 @@
 import {useEffect,useMemo,useState} from 'react';
 import {categoryImages,clean} from '../lib/catalogue';
 
-function imageCandidates(src){
- const u=String(src||'').trim();
- const id=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/i)?.[1]
-   ||(u.includes('drive.google.com')?u.match(/[?&]id=([\w-]+)/i)?.[1]:null);
- if(!id){if(u.startsWith("https://cdn.sanity.io/images/")){const a=new URL(u);a.searchParams.set("w","800");a.searchParams.set("auto","format");a.searchParams.set("q","82");return [a.toString(),u]}return u?[u]:[];}
- const key=encodeURIComponent(id);
- // Try different Google Drive endpoints/sizes before reporting a failed photo.
- return [...new Set([
-   `https://drive.google.com/thumbnail?id=${key}&sz=w1200`,
-   `https://drive.google.com/thumbnail?id=${key}&sz=w800`,
-   `https://lh3.googleusercontent.com/d/${key}=w1200`,
-   `https://drive.google.com/uc?export=view&id=${key}`
- ])];
-}
-export default function SafeProductImage({src,category,alt,priority=false,className=''}){
+import {imageCandidates} from '../lib/image-sources';
+function ProductImage({src,category,alt,priority=false,zoom=false,className=''}){
  const fallback='/assets/'+(categoryImages[clean(category)]||'bed.webp');
- const candidates=useMemo(()=>imageCandidates(src),[src]);
+ const candidates=useMemo(()=>imageCandidates(src,zoom?1600:priority?800:480),[src,priority,zoom]);
  const [index,setIndex]=useState(0);
  const [failed,setFailed]=useState(false);
  useEffect(()=>{setIndex(0);setFailed(false)},[src]);
@@ -30,5 +17,7 @@ export default function SafeProductImage({src,category,alt,priority=false,classN
  };
  // Never show an unrelated category photo when a product's actual Drive image fails.
  if(failed)return <div role="img" aria-label={`${alt||'Product'} photo temporarily unavailable`} className={`sf-photo-retry ${className}`}><button type="button" onClick={()=>{setIndex(0);setFailed(false)}} aria-label="Retry loading product photo">Retry photo</button></div>;
- return <img src={current} alt={alt||'Saksham Furniture product'} loading={priority?'eager':'lazy'} decoding="async" className={className} onError={onError}/>;
+ return <img src={current} alt={alt||'Saksham Furniture product'} width={zoom?1600:priority?800:480} height={zoom?1600:priority?800:480} fetchPriority={priority?'high':'auto'} loading={priority?'eager':'lazy'} decoding="async" className={className} key={current} onError={onError}/>;
 }
+
+export default function SafeProductImage(props){return <ProductImage key={JSON.stringify([props.src,props.priority,props.zoom])} {...props}/>;}

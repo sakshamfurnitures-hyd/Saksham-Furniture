@@ -373,7 +373,7 @@ html,body{margin:0;overflow-x:clip}
 .full-image-hero .hero-prev,.full-image-hero .hero-next,.full-image-hero .hero-dots{display:none!important;}
 
 /* Corrected original banner artwork has no baked-in arrows/dots. Show real controls and use smooth fade. */
-.full-image-hero .premium-hero-slide{transform:none!important;opacity:0!important;transition:opacity 1.05s ease-in-out!important;pointer-events:none!important}
+.full-image-hero .premium-hero-slide{opacity:0!important;transition:opacity 1.05s ease-in-out!important;pointer-events:none!important}
 .full-image-hero .premium-hero-slide.is-active{opacity:1!important;pointer-events:auto!important;z-index:1}
 .full-image-hero .sf-banner-prev,.full-image-hero .sf-banner-next{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#073c2e;box-shadow:0 2px 8px #0002;display:grid;place-items:center;font-size:32px;line-height:1;cursor:pointer}
 .full-image-hero .sf-banner-prev{left:10px}.full-image-hero .sf-banner-next{right:10px}
@@ -386,3 +386,36 @@ html,body{margin:0;overflow-x:clip}
 @media(max-width:767px){.full-image-hero .premium-hero-frame{aspect-ratio:2/1!important;height:auto!important}.full-image-hero .premium-hero-slide img{object-fit:contain!important}}
 
 @media(max-width:767px){.full-image-hero .premium-hero-frame.sf-mobile-native{aspect-ratio:3/1!important}.full-image-hero .premium-hero-frame{margin:0!important;padding:0!important}.full-image-hero .premium-hero-slide picture{display:block;width:100%;height:100%}}
+/* December additive updates */
+.full-image-hero .premium-hero-slide{opacity:1!important;transition:transform .65s cubic-bezier(.22,.65,.22,1)!important;transform:translateX(100%);}
+.sf-detail-gallery .sf-image-actions{top:auto!important;bottom:12px;right:12px}.sf-detail-gallery .sf-action-message{top:auto;bottom:44px}.sf-zoom-layer{position:absolute;inset:0;pointer-events:none;background:white}.premium-actions .mobile-wishlist-link{display:grid!important;place-items:center;position:relative;width:38px;height:38px;border-radius:50%;background:#073c2e;color:white;flex-shrink:0}.sf-wishlist-count{position:absolute;right:-4px;top:-5px;background:#ad8242;color:white;font-size:10px;min-width:16px;height:16px;border-radius:20px;display:grid;place-items:center;padding:0 3px}.sf-brand-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#073c2e;color:white;padding:18px 12px;gap:12px;text-align:center}.sf-brand-trust>div{display:flex;flex-direction:column;align-items:center;gap:4px}.sf-brand-trust svg,.sf-brand-trust strong{color:#e4c17b}.sf-brand-trust small{font-size:12px}@media(max-width:767px){.sf-brand-trust{grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px}.sf-brand-trust small{font-size:11px}}@media(prefers-reduced-motion:reduce){.full-image-hero .premium-hero-slide{transition:none!important}}
+
+/* Mobile homepage: categories before compact commitments. */
+@media(max-width:767px){
+.sf-home-intro{display:flex;flex-direction:column}
+.sf-home-intro>.premium-categories{order:0}
+.sf-home-intro>.sf-brand-trust{order:1;padding:10px 8px;gap:8px;font-size:12px}
+.sf-home-intro>.sf-brand-trust>div{gap:2px}
+.sf-home-intro>.sf-brand-trust svg{width:18px;height:18px}
+.sf-home-intro>.sf-brand-trust small{font-size:10px;line-height:1.25}
+}
+
+/* Desktop side zoom, no overlay on touch devices. */
+.sf-side-lens{position:absolute;width:40%;height:40%;transform:translate(-50%,-50%);background:rgba(255,255,255,.25);border:1px solid #ad8242;pointer-events:none}
+.sf-side-preview{position:absolute;left:calc(100% + 12px);top:0;width:100%;aspect-ratio:1;overflow:hidden;background:white;border:1px solid #ad8242;border-radius:12px;box-shadow:0 8px 30px #0002;z-index:40;pointer-events:none}
+@media(min-width:768px) and (hover:hover){.sf-zoom-source{cursor:crosshair}}
+@media(max-width:767px),(hover:none){.sf-side-preview,.sf-side-lens{display:none}}
+
+/* Premium commitment cards */
+.sf-brand-trust{padding:16px clamp(12px,4vw,64px);gap:14px}
+.sf-brand-trust>div{border:1px solid #b99a57;border-radius:12px;padding:14px 8px;gap:6px;min-width:0;transition:background .2s,border-color .2s;background:rgba(255,255,255,.025)}
+.sf-brand-trust>div:hover{background:rgba(255,255,255,.08);border-color:#e4c17b}
+.sf-brand-trust strong{font-size:16px;line-height:1.25}
+.sf-brand-trust small{line-height:1.35}
+@media(max-width:767px){.sf-home-intro>.sf-brand-trust>div{padding:8px 5px;gap:3px;border-radius:8px}.sf-brand-trust strong{font-size:12px}}
+
+/* Speed update: larger invisible carousel hit targets, same visual dots. */
+.full-image-hero .sf-banner-dots button{position:relative}
+.full-image-hero .sf-banner-dots button::after{content:"";position:absolute;inset:-5px}
+@media(max-width:767px){.full-image-hero .sf-banner-dots{gap:18px}.full-image-hero .sf-banner-dots button::after{inset:-9px}.full-image-hero .sf-banner-prev,.full-image-hero .sf-banner-next{min-width:32px;min-height:32px}}
+.text-gold{color:#87602e}
