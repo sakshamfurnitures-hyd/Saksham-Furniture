@@ -12,7 +12,7 @@ const defaults=[
   {image:'banner-5.webp',mobile:'banner-5-mobile.webp',slug:'dressing-table',title:'Dressing Tables'}
 ];
 export default function HeroSlider({customSlides,duration}){
- const slides=customSlides?.length?customSlides:defaults; const src=(v,mobile=false)=>{if(v?.startsWith("https://cdn.sanity.io/images/")){const u=new URL(v);u.searchParams.set('w',mobile?'800':'1920');u.searchParams.set('q','82');u.searchParams.set('auto','format');return u.toString()}return v?.startsWith("https://")?v:"/assets/"+v};
+ const slides=customSlides?.length?customSlides:defaults; const src=(v,mobile=false)=>{if(v?.startsWith("https://cdn.sanity.io/images/")){const u=new URL(v);u.searchParams.set('w',mobile?'640':'1600');u.searchParams.set('q','76');u.searchParams.set('auto','format');return u.toString()}return v?.startsWith("https://")?v:"/assets/"+v};
   const [current,setCurrent]=useState(0); const [ready,setReady]=useState(false);
   const touchStartX=useRef(null);
   const onTouchStart=e=>{touchStartX.current=e.touches[0]?.clientX ?? null};
@@ -22,7 +22,7 @@ export default function HeroSlider({customSlides,duration}){
   return <section className="premium-hero full-image-hero" aria-label="Furniture collections">
     <div className={"premium-hero-frame "+(!slides[current]?.mobile?"sf-mobile-native":"")} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       {slides.map((s,i)=><Link key={s.image} href={'/category?category='+s.slug} prefetch={false} data-banner={s.title} className={'premium-hero-slide '+(current===i?'is-active':'')}  style={{transform:`translateX(${(i===current?0:i===(current-1+slides.length)%slides.length?-1:1)*100}%)`}} aria-hidden={current!==i} tabIndex={current===i?0:-1} aria-label={'Explore '+s.title}>
-        {(i===0||ready||i===current)&&<picture>{s.mobile&&<source media="(max-width: 767px)" srcSet={src(s.mobile,true)}/>}<img src={src(s.image)} alt={s.title+' at Saksham Furniture'} width={2172} height={724} onLoad={()=>{if(i===current)setReady(true)}} onError={()=>{if(i===current)setReady(true)}} fetchPriority={i===0?'high':'low'} loading={i===0||i===current||i===(current+1)%slides.length?'eager':'lazy'} decoding="async"/></picture>}
+        {(i===current||i===(current-1+slides.length)%slides.length&&ready||i===(current+1)%slides.length&&ready)&&<picture>{s.mobile&&<source media="(max-width: 767px)" srcSet={src(s.mobile,true)}/>}<img src={src(s.image)} alt={s.title+' at Saksham Furniture'} width={2172} height={724} onLoad={()=>{if(i===current)setReady(true)}} onError={()=>{if(i===current)setReady(true)}} fetchPriority={i===0?'high':'low'} loading={i===current?'eager':'lazy'} decoding="async"/></picture>}
       </Link>)}
 
       <button type="button" className="sf-banner-prev" aria-label="Previous banner" onClick={()=>setCurrent(v=>(v+slides.length-1)%slides.length)}>‹</button>
