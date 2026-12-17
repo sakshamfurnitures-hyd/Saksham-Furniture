@@ -181,10 +181,10 @@ html,body{margin:0;overflow-x:clip}
 
 /* Approved category layout and brand refinements, November 2026 */
 @media(min-width:1051px){
- .premium-category-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important}
+ .premium-category-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}
 }
 @media(min-width:768px) and (max-width:1050px){
- .premium-category-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .premium-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 .premium-category-card{border:1.5px solid #d4a347;border-radius:13px;overflow:hidden}
 .premium-category-card img{aspect-ratio:1/1!important;object-fit:cover!important;width:100%;height:auto}
@@ -420,3 +420,6 @@ html,body{margin:0;overflow-x:clip}
 @media(max-width:767px){.full-image-hero .sf-banner-dots{gap:18px}.full-image-hero .sf-banner-dots button::after{inset:-9px}.full-image-hero .sf-banner-prev,.full-image-hero .sf-banner-next{min-width:32px;min-height:32px}}
 .text-gold{color:#87602e}
 @media(min-width:1024px){.premium-footer-grid{grid-template-columns:1.2fr .8fr 1.3fr 1fr 1.1fr}}@media(max-width:767px){.premium-footer-grid{grid-template-columns:1fr 1fr}.premium-footer-grid>div{min-width:0}.mobile-quick-categories a,.premium-category-card{touch-action:manipulation}}
+
+/* Extra categories scroll horizontally without altering the existing menu design. */
+.desktop-nav-inner{overflow-x:auto;scrollbar-width:thin}.desktop-nav-inner a{flex-shrink:0;}
